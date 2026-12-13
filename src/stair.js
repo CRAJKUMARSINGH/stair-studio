@@ -23,13 +23,13 @@ import {singleQuarterDefaults} from './single-quarter-settings.js';
 import {isAaQuarter} from './aa-quarter-settings.js';
 
 export const stairFamilies = [
-  { id: 'straight', label: 'Steektrap', icon: '↗', flights: 1 },
-  { id: 'quarter_turn', label: 'Kwartslag met bordes', icon: '↱', flights: 2 },
-  { id: 'landing', label: 'Bordestrap', icon: '⌞', flights: 2 },
-  { id: 'half_turn', label: 'Halfslag met bordes', icon: '↶', flights: 2 },
-  { id: 'quarter_winder', label: 'Kwartslag met verdreven treden', icon: '◴', flights: 1, winder: true },
-  { id: 'half_winder', label: 'Halfslag met verdreven treden', icon: '◑', flights: 1, winder: true },
-  { id: 'two_quarter_winder', label: 'Tweekwartstrap met recht tussenstuk', icon: '↶', flights: 1, winder: true }
+  { id: 'straight', label: 'Steektrap', labelEn: 'Straight stair', icon: '↗', flights: 1 },
+  { id: 'quarter_turn', label: 'Kwartslag met bordes', labelEn: 'Quarter turn with landing', icon: '↱', flights: 2 },
+  { id: 'landing', label: 'Bordestrap', labelEn: 'Landing stair', icon: '⌞', flights: 2 },
+  { id: 'half_turn', label: 'Halfslag met bordes', labelEn: 'Half turn with landing', icon: '↶', flights: 2 },
+  { id: 'quarter_winder', label: 'Kwartslag met verdreven treden', labelEn: 'Quarter turn with winders', icon: '◴', flights: 1, winder: true },
+  { id: 'half_winder', label: 'Halfslag met verdreven treden', labelEn: 'Half turn with winders', icon: '◑', flights: 1, winder: true },
+  { id: 'two_quarter_winder', label: 'Tweekwartstrap met recht tussenstuk', labelEn: 'Two-quarter stair with straight section', icon: '↶', flights: 1, winder: true }
 ];
 
 export { ruleProfiles } from './bbl-profiles.js';

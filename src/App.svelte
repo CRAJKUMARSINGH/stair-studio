@@ -448,12 +448,12 @@
     if (newProjectDialog.open) newProjectDialog.close();
     openRequest++;
     const next = freshDesign();
-    next.project = { ...next.project, name: 'Nieuw trapproject', number: 'OSS-NIEUW', revision: 'A' };
-    next.stair = { ...next.stair, mark: 'TR-01', name: 'Nieuwe trap' };
+    next.project = { ...next.project, name: 'New stair project', number: 'OSS-NEW', revision: 'A' };
+    next.stair = { ...next.stair, mark: 'TR-01', name: 'New stair' };
     next.stairEnabled = false;
     resetPartSelection();
     resetCamera();
-    commitSession(startSession(next, false), 'Nieuw trapproject aangemaakt');
+    commitSession(startSession(next, false), 'New stair project created');
     hostContext=null;
     wellSelection=''; activeRibbon='Trap ontwerpen'; activeView='Projectstart'; rightTab='Eigenschappen';
   }
@@ -634,15 +634,15 @@
     <div class="quick-access">
       <img src={`${import.meta.env.BASE_URL}brand/openaec-symbol-transparent.svg`} alt="OpenAEC" class="app-icon" />
       <span class="titlebar-divider"></span>
-      <button class="quick-button" title="Nieuw project (Ctrl+N)" aria-label="Nieuw project" onclick={newProject}><Icon name="file.new" /></button>
-      <button class="quick-button" title="Project openen (Ctrl+O)" aria-label="Project openen" onclick={() => projectFile.click()}><Icon name="file.open" /></button><input bind:this={projectFile} type="file" accept=".json,.oss.json" onchange={openProject} hidden />
+      <button class="quick-button" title="New project (Ctrl+N)" aria-label="New project" onclick={newProject}><Icon name="file.new" /></button>
+      <button class="quick-button" title="Open project (Ctrl+O)" aria-label="Open project" onclick={() => projectFile.click()}><Icon name="file.open" /></button><input bind:this={projectFile} type="file" accept=".json,.oss.json" onchange={openProject} hidden />
       <button class="quick-button" title="Project opslaan" onclick={saveProject}><Icon name="file.save" /></button>
       <button class="quick-button" title="Ongedaan maken" disabled={!history.length} onclick={undo}><Icon name="edit.undo" /></button>
       <button class="quick-button" title="Opnieuw" disabled={!future.length} onclick={redo}><Icon name="edit.redo" /></button>
     </div>
     <div class="caption" data-tauri-drag-region>
-      <span class="document-name">{model.project.name} · {activeView==='Trapontwerp'?'Trapontwerp':model.stairEnabled?model.stair.mark+' '+model.stair.name:'Nog geen trap'}</span>
-      {#if dirty}<i class="dirty-indicator" title="Niet opgeslagen"></i>{/if}
+      <span class="document-name">{model.project.name} · {activeView==='Trapontwerp'?'Trapontwerp':model.stairEnabled?model.stair.mark+' '+model.stair.name:'No stair yet'}</span>
+      {#if dirty}<i class="dirty-indicator" title="Unsaved changes"></i>{/if}
       <span class="titlebar-divider"></span><strong>Open Stair Studio</strong>
     </div>
     <div class="titlebar-tools"><span class="edition-label">OpenAEC · trappen</span><UpdateControl {dirty} /><FeedbackDialog /><BlueprintSettings /><BlueprintWindowControls /></div>
@@ -663,7 +663,7 @@
     {:else if activeRibbon === 'Trap ontwerpen'}
       <div class="ribbon-group design-families"><label for="ontwerp-type">Traptype ontwerpen</label>
         <select id="ontwerp-type" onchange={e=>chooseFamily(e.currentTarget.value)} value={activeView==='Trapontwerp'?(wellItem?.type??''):model.stairEnabled?model.stair.type:''}>
-          <option value="" disabled>Kies een traptype</option>
+          <option value="" disabled>Choose a stair type</option>
           <optgroup label="Houten trappen">{#each stairFamilies as f}<option value={f.id}>{f.label}</option>{/each}</optgroup>
           <optgroup label="Trappen en ladders">{#each componentTypes as t}<option value={t.id}>{t.label}</option>{/each}</optgroup>
         </select></div>
@@ -700,7 +700,7 @@
   </BlueprintRibbon>
 
   <div class="document-tabs oa-document-tabs" use:blueprintTabs aria-label="Modelweergaven" role="tablist">
-    {#if activeView==='Trapontwerp'}<button class="oa-document-tab active" role="tab" aria-selected="true" onclick={()=>openWell()}><Icon name="frame.layout" size={16}/>Trap ontwerpen{wellItem?' · '+wellItem.mark:''}</button>{:else if !model.stairEnabled}<button class="oa-document-tab active" role="tab" aria-selected="true"><Icon name="file.new" size={16}/>Nieuw project</button>{:else}
+    {#if activeView==='Trapontwerp'}<button class="oa-document-tab active" role="tab" aria-selected="true" onclick={()=>openWell()}><Icon name="frame.layout" size={16}/>Trap ontwerpen{wellItem?' · '+wellItem.mark:''}</button>{:else if !model.stairEnabled}<button class="oa-document-tab active" role="tab" aria-selected="true"><Icon name="file.new" size={16}/>New project</button>{:else}
     {#each visibleViews as tab}
       <button class="oa-document-tab" role="tab" aria-selected={activeView === tab.id} class:active={activeView === tab.id} onclick={() => tab.id === 'Trapontwerp' ? openWell() : activeView = tab.id}><Icon name={tab.icon} size={16} />{tab.id}</button>
     {/each}
@@ -708,40 +708,40 @@
       <button class="oa-document-tab" role="tab" aria-selected={activeView === 'Lamineermallen'} class:active={activeView === 'Lamineermallen'} onclick={() => activeView='Lamineermallen'}><Icon name="frame.editor" size={16}/>Lamineermallen</button>
     {/if}
     {/if}
-    <span class="document-tab-spacer"></span><span class="document-revision">{model.project.number} · {activeView==='Trapontwerp'?(wellItem?.mark??'Trapontwerp'):model.stairEnabled?model.stair.mark:'0 trappen'} · REV {model.project.revision}</span>
+    <span class="document-tab-spacer"></span><span class="document-revision">{model.project.number} · {activeView==='Trapontwerp'?(wellItem?.mark??'Trapontwerp'):model.stairEnabled?model.stair.mark:'0 stairs'} · REV {model.project.revision}</span>
   </div>
 
   <main class="workspace">
     <aside class="project-panel oa-panel">
-      <div class="panel-titlebar oa-panel-header"><span>Projectverkenner</span></div>
-      <div class="panel-subtabs"><button class:active={leftTab === 'Project'} onclick={() => leftTab = 'Project'}>Project</button><button class:active={leftTab === 'Bibliotheek'} onclick={() => leftTab = 'Bibliotheek'}>Bibliotheek</button></div>
+      <div class="panel-titlebar oa-panel-header"><span>Project Explorer</span></div>
+      <div class="panel-subtabs"><button class:active={leftTab === 'Project'} onclick={() => leftTab = 'Project'}>Project</button><button class:active={leftTab === 'Bibliotheek'} onclick={() => leftTab = 'Bibliotheek'}>Library</button></div>
       {#if leftTab === 'Project'}
         <div class="tree-view">
-          <div class="tree-root"><span class="chevron">⌄</span><Icon name="file.structure" /><div><b>{model.project.name}</b><small>{model.project.number} · Revisie {model.project.revision}</small></div></div>
-          <div class="tree-node"><span class="chevron">⌄</span><span class="tree-emoji">▱</span><b>Verdieping 01</b></div>
-          <div class="tree-node nest"><span class="chevron">⌄</span><span class="tree-emoji">⌑</span><b>Gebouwcontext</b><span class="tree-muted">{hostContext?'IFC ingelezen':'niet gekoppeld'}</span></div>
-          <div class="tree-node nest"><span class="chevron">⌄</span><span class="tree-emoji">⌁</span><b>Trappen</b><span class="tree-count">{Number(model.stairEnabled) + well.instances.length}</span></div>
+          <div class="tree-root"><span class="chevron">⌄</span><Icon name="file.structure" /><div><b>{model.project.name}</b><small>{model.project.number} · Revision {model.project.revision}</small></div></div>
+          <div class="tree-node"><span class="chevron">⌄</span><span class="tree-emoji">▱</span><b>Level 01</b></div>
+          <div class="tree-node nest"><span class="chevron">⌄</span><span class="tree-emoji">⌑</span><b>Building context</b><span class="tree-muted">{hostContext?'IFC read':'not linked'}</span></div>
+          <div class="tree-node nest"><span class="chevron">⌄</span><span class="tree-emoji">⌁</span><b>Stairs</b><span class="tree-count">{Number(model.stairEnabled) + well.instances.length}</span></div>
           {#if model.stairEnabled}
           <button class="tree-item" class:selected={activeView!=='Trapontwerp' && selectedItem === model.stair.mark} onclick={() => {selectedItem=model.stair.mark; activeView='3D-model';activeRibbon='Trap ontwerpen';}}><span class="tree-indent"></span><span class="tree-stair-icon">▱</span><div><b>{model.stair.mark} · {model.stair.name}</b><small>{dimensions.family.label} · Concept</small></div></button>
-          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Treden</span><small>{dimensions.treadCount}</small></div>
-          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>{dimensions.family.winder ? 'Wangdelen' : 'Trapbomen'}</span><small>{geometry.stringers.length}</small></div>
-          {#if geometry.newels?.length}<div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Spillen</span><small>{geometry.newels.length}</small></div>{/if}
-          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Leuning</span><small>{model.stair.railSide && model.stair.railSide!=='none' ? 'Gemodelleerd' : 'Zonder leuning'}</small></div>
-          {:else if !well.instances.length}<p class="empty-tree-note">Nog geen trap toegevoegd.</p>{/if}
-          <div class="tree-node collapsed"><span class="chevron">›</span><span class="tree-emoji">▱</span><b>Begane grond</b></div>
-          <button class="add-tree-item" onclick={()=>openWell()}>Projectopstelling · {well.instances.length} ontwerpen</button>
-          {#each [...well.instances].sort((a,b)=>a.storey-b.storey) as i}<button class="tree-item" class:selected={activeView==='Trapontwerp'&&wellItem?.id===i.id} onclick={()=>openWell(i.id)}><span class="tree-indent"></span><Icon name="bim.workspace" size={16}/><div><b>{i.mark} · {typeOf(i.type).label}</b><small>Bouwlaag {i.storey} → {i.storey+1}</small></div></button>{/each}
+          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Treads</span><small>{dimensions.treadCount}</small></div>
+          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>{dimensions.family.winder ? 'Winder stringers' : 'Stringers'}</span><small>{geometry.stringers.length}</small></div>
+          {#if geometry.newels?.length}<div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Newels</span><small>{geometry.newels.length}</small></div>{/if}
+          <div class="tree-child"><span class="tree-indent"></span><span>└</span><span>Railing</span><small>{model.stair.railSide && model.stair.railSide!=='none' ? 'Modelled' : 'No railing'}</small></div>
+          {:else if !well.instances.length}<p class="empty-tree-note">No stair added yet.</p>{/if}
+          <div class="tree-node collapsed"><span class="chevron">›</span><span class="tree-emoji">▱</span><b>Ground floor</b></div>
+          <button class="add-tree-item" onclick={()=>openWell()}>Project layout · {well.instances.length} items</button>
+          {#each [...well.instances].sort((a,b)=>a.storey-b.storey) as i}<button class="tree-item" class:selected={activeView==='Trapontwerp'&&wellItem?.id===i.id} onclick={()=>openWell(i.id)}><span class="tree-indent"></span><Icon name="bim.workspace" size={16}/><div><b>{i.mark} · {typeOf(i.type).label}</b><small>Level {i.storey} → {i.storey+1}</small></div></button>{/each}
         </div>
       {:else}
-        <div class="library-pane"><div class="library-search"><Icon name="view.search" /><input bind:value={libraryQuery} aria-label="Zoek trapmodellen" placeholder="Zoek trapmodellen" /></div><span class="eyebrow">TRAPFAMILIES</span>{#each visibleFamilies as family}<button class="library-item" class:family-selected={model.stairEnabled && model.stair.type === family.id} onclick={() => chooseFamily(family.id)}><span class="library-glyph">{family.icon}</span><span>{family.label}</span><small>{model.stairEnabled && model.stair.type === family.id ? 'Actief' : 'Beschikbaar'}</small></button>{/each}{#if visibleComponents.length}<span class="eyebrow">TRAPPEN EN LADDERS</span>{#each visibleComponents as t}<button class="library-item" onclick={()=>chooseFamily(t.id)}><Icon name="bim.workspace" size={16}/><span>{t.label}</span><small>Ontwerpen</small></button>{/each}{/if}{#if !visibleFamilies.length && !visibleComponents.length}<p>Geen trapfamilie gevonden.</p>{/if}</div>
+        <div class="library-pane"><div class="library-search"><Icon name="view.search" /><input bind:value={libraryQuery} aria-label="Search stair models" placeholder="Search stair models" /></div><span class="eyebrow">STAIR FAMILIES</span>{#each visibleFamilies as family}<button class="library-item" class:family-selected={model.stairEnabled && model.stair.type === family.id} onclick={() => chooseFamily(family.id)}><span class="library-glyph">{family.icon}</span><span>{family.labelEn ?? family.label}</span><small>{model.stairEnabled && model.stair.type === family.id ? 'Active' : 'Available'}</small></button>{/each}{#if visibleComponents.length}<span class="eyebrow">STAIRS AND LADDERS</span>{#each visibleComponents as t}<button class="library-item" onclick={()=>chooseFamily(t.id)}><Icon name="bim.workspace" size={16}/><span>{t.label}</span><small>Design</small></button>{/each}{/if}{#if !visibleFamilies.length && !visibleComponents.length}<p>No stair family found.</p>{/if}</div>
       {/if}
-      <div class="panel-bottom"><div class="project-meta-title">PROJECTSTATUS</div><div class="meta-row"><span>Ontwerpfase</span><b>Concept</b></div><div class="meta-row"><span>Regelprofiel</span><b>{ruleProfiles.find(p => p.id === model.regulatory.profile)?.label ?? 'Geen profiel'}</b></div><div class="meta-row"><span>Modelbeheer</span><b>{dirty ? 'Niet opgeslagen' : 'Lokaal model'}</b></div></div>
+      <div class="panel-bottom"><div class="project-meta-title">PROJECT STATUS</div><div class="meta-row"><span>Design phase</span><b>Concept</b></div><div class="meta-row"><span>Rule profile</span><b>{ruleProfiles.find(p => p.id === model.regulatory.profile)?.label ?? 'No profile'}</b></div><div class="meta-row"><span>Model management</span><b>{dirty ? 'Unsaved changes' : 'Local model'}</b></div></div>
     </aside>
     <BlueprintSplitter side="left" />
 
     <section class="editor-area">
-      <div class="print-heading"><strong>{model.project.name}</strong><span>{model.project.number} · revisie {model.project.revision} · {activeView==='Trapontwerp'?'Trapontwerp':model.stairEnabled?model.stair.mark+' '+model.stair.name:'Nog geen trap'}</span><span>{activeView} · concept</span></div>
-      <header class="view-toolbar"><div class="view-heading"><b>{!model.stairEnabled && activeView!=='Trapontwerp' ? 'Leeg project' : activeView === '3D-model' ? '3D-model' : activeView}</b><span class="view-context">{activeView==='Trapontwerp' ? (wellItem?.mark??model.project.number) : model.stairEnabled?model.stair.mark+' · '+model.stair.name:'Kies een traptype'} · millimeters</span></div>{#if model.stairEnabled && drawingView && !invalidGeometry}
+      <div class="print-heading"><strong>{model.project.name}</strong><span>{model.project.number} · revision {model.project.revision} · {activeView==='Trapontwerp'?'Trapontwerp':model.stairEnabled?model.stair.mark+' '+model.stair.name:'No stair yet'}</span><span>{activeView==='Projectstart'?'Project start':activeView} · concept</span></div>
+      <header class="view-toolbar"><div class="view-heading"><b>{!model.stairEnabled && activeView!=='Trapontwerp' ? 'Empty project' : activeView === '3D-model' ? '3D-model' : activeView}</b><span class="view-context">{activeView==='Trapontwerp' ? (wellItem?.mark??model.project.number) : model.stairEnabled?model.stair.mark+' · '+model.stair.name:'Choose a stair type'} · millimeters</span></div>{#if model.stairEnabled && drawingView && !invalidGeometry}
         <div class="view-tools">
           {#if activeView === '3D-model'}
             <button class="tool-button" title="Draai het model 90°" onclick={() => viewport?.rotateQuarter()}>↻ Draai 90°</button>
@@ -765,7 +765,7 @@
       {#if activeView === 'Trapontwerp'}
         <StairwellView bind:this={wellWorkspace} {well} instance={wellItem} {assemblies} project={model.project} add={addWell} {addConcreteExample} exportIfc={exportWellIfc} {downloadFile} change={changeWell} {solveGlassPlate}/>
       {:else if !model.stairEnabled}
-        <div class="production-view empty-project"><span class="eyebrow">NIEUW PROJECT · 0 TRAPPEN</span><h1>Begin met een traptype</h1><p>Dit project bevat nog geen trap. Kies hieronder een traptype of gebruik de bibliotheek links.</p><div class="empty-project-choices">{#each stairFamilies as family}<button class="action-btn" onclick={() => chooseFamily(family.id)}>{family.icon} {family.label}</button>{/each}</div><p>Voor andere trappen en ladders kies je een type onder <b>Trap ontwerpen</b>.</p></div>
+        <div class="production-view empty-project"><span class="eyebrow">NEW PROJECT · 0 STAIRS</span><h1>Start with a stair type</h1><p>This project does not contain a stair yet. Choose a stair type below or use the library on the left.</p><div class="empty-project-choices">{#each stairFamilies as family}<button class="action-btn" onclick={() => chooseFamily(family.id)}>{family.icon} {family.labelEn ?? family.label}</button>{/each}</div><p>For other stairs and ladders, choose a type under <b>Stair design</b>.</p></div>
       {:else if activeView === 'Engineering'}
         {#if invalidGeometry}<p class="context-warning">{invalidGeometry.detail}</p>{/if}
         <EngineeringView {model} {geometry} {dossier} {updateEngineering} {downloadFile}/>
@@ -924,7 +924,7 @@
           <div class="coordinate-label">ORTHOGONAAL · mm</div>
         </div>
       {/if}
-      {#if activeView==='Trapontwerp'}<div class="canvas-status"><span><i></i>{well.instances.length} componenten</span><span>Schacht {well.length} × {well.width} mm</span><span>Verdiepingshoogte {well.storeyHeight} mm</span></div>{:else if !model.stairEnabled}<div class="canvas-status"><span><i></i>Leeg project</span><span>0 trappen</span></div>{:else}<div class="canvas-status"><span><i></i>{invalidGeometry ? 'Geometrie onvolledig' : activeView === '3D-model' ? 'Model actueel' : activeView === 'Onderdelen' ? 'Stukstaat bijgewerkt' : 'Maatvoering bijgewerkt'}</span><span>{dimensions.risers} optredes</span><span>{dimensions.treadCount} aantreden</span>{#if drawingView && !invalidGeometry}<span>Zoom {activeView === '3D-model' ? viewZoom : zoom}%</span>{/if}<span>Eenheden mm</span></div>{/if}
+      {#if activeView==='Trapontwerp'}<div class="canvas-status"><span><i></i>{well.instances.length} componenten</span><span>Schacht {well.length} × {well.width} mm</span><span>Verdiepingshoogte {well.storeyHeight} mm</span></div>{:else if !model.stairEnabled}<div class="canvas-status"><span><i></i>Empty project</span><span>0 stairs</span></div>{:else}<div class="canvas-status"><span><i></i>{invalidGeometry ? 'Geometrie onvolledig' : activeView === '3D-model' ? 'Model actueel' : activeView === 'Onderdelen' ? 'Stukstaat bijgewerkt' : 'Maatvoering bijgewerkt'}</span><span>{dimensions.risers} optredes</span><span>{dimensions.treadCount} aantreden</span>{#if drawingView && !invalidGeometry}<span>Zoom {activeView === '3D-model' ? viewZoom : zoom}%</span>{/if}<span>Eenheden mm</span></div>{/if}
     </section>
 
     <BlueprintSplitter side="right" />
@@ -1112,14 +1112,14 @@
     </aside>
   </main>
 
-  <footer class="statusbar oa-statusbar"><div class="status-left"><span class="status-indicator"></span><span>{activeView==='Trapontwerp' ? 'Trapontwerp · '+(wellItem?.mark??model.project.number) : model.stairEnabled?model.stair.mark+' · '+model.stair.name:'Nog geen trap'}</span><span class="status-dimensions">{activeView==='Trapontwerp'?well.length+' × '+well.width+' mm':model.stairEnabled?model.stair.width+' × '+model.stair.floorHeight+' mm':'0 trappen'}</span><span class="status-muted">{activeView==='Trapontwerp'?'Coördinatiemodel':model.stairEnabled?materialLabel:'Kies een traptype'}</span></div><div class="status-right"><span>{dirty ? 'Niet opgeslagen' : 'Concept'}</span><span class="status-separator"></span><span>{ruleProfiles.find(p => p.id === model.regulatory.profile)?.label}</span><span class="status-separator"></span><span>OSS {model.version}</span></div></footer>
+  <footer class="statusbar oa-statusbar"><div class="status-left"><span class="status-indicator"></span><span>{activeView==='Trapontwerp' ? 'Trapontwerp · '+(wellItem?.mark??model.project.number) : model.stairEnabled?model.stair.mark+' · '+model.stair.name:'No stair yet'}</span><span class="status-dimensions">{activeView==='Trapontwerp'?well.length+' × '+well.width+' mm':model.stairEnabled?model.stair.width+' × '+model.stair.floorHeight+' mm':'0 stairs'}</span><span class="status-muted">{activeView==='Trapontwerp'?'Coördinatiemodel':model.stairEnabled?materialLabel:'Choose a stair type'}</span></div><div class="status-right"><span>{dirty ? 'Unsaved changes' : 'Concept'}</span><span class="status-separator"></span><span>{ruleProfiles.find(p => p.id === model.regulatory.profile)?.label}</span><span class="status-separator"></span><span>OSS {model.version}</span></div></footer>
   {#if toast}<div class="toast">{toast}</div>{/if}
   <dialog bind:this={newProjectDialog} class="oa-dialog new-project-dialog" aria-labelledby="new-project-heading" aria-describedby="new-project-message">
-    <h2 id="new-project-heading" class="oa-heading oa-heading--dialog">Nieuw project starten?</h2>
-    <p id="new-project-message">Het huidige project heeft niet opgeslagen wijzigingen. Sla het eerst op als je deze wilt bewaren.</p>
+    <h2 id="new-project-heading" class="oa-heading oa-heading--dialog">Start a new project?</h2>
+    <p id="new-project-message">The current project has unsaved changes. Save it first if you want to keep them.</p>
     <div class="oa-dialog-actions">
-      <button class="oa-button" type="button" onclick={() => newProjectDialog.close()}>Huidig project behouden</button>
-      <button class="oa-button oa-button--primary" type="button" onclick={createNewProject}>Nieuw project starten</button>
+      <button class="oa-button" type="button" onclick={() => newProjectDialog.close()}>Keep current project</button>
+      <button class="oa-button oa-button--primary" type="button" onclick={createNewProject}>Start new project</button>
     </div>
   </dialog>
 </div>
