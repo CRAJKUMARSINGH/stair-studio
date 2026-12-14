@@ -4,7 +4,7 @@
 
   let dialog;
   let preferences = $state(loadPreferences());
-  const labels = { theme: 'Thema', workspace: 'Werkruimte', statusbar: 'Statusbalk', text: 'Tekstgrootte' };
+  const labels = { theme: 'Theme', workspace: 'Workspace', statusbar: 'Status bar', text: 'Text size' };
 
   function change(field, value) {
     preferences[field] = value;
@@ -20,11 +20,11 @@
 </script>
 
 <svelte:window onkeydown={shortcut} />
-<button class="oa-icon-button quick-button" type="button" aria-label="Instellingen" title="Instellingen (Ctrl+,)"
+<button class="oa-icon-button quick-button" type="button" aria-label="Settings" title="Settings (Ctrl+,)"
   aria-keyshortcuts="Control+," onclick={() => dialog.showModal()}><Icon name="ui.settings" /></button>
 <dialog bind:this={dialog} class="oa-dialog appearance" aria-labelledby="appearance-heading">
-  <header><h2 id="appearance-heading" class="oa-heading oa-heading--dialog">Weergave-instellingen</h2>
-    <button class="oa-icon-button oa-icon-button--small" type="button" aria-label="Sluiten" onclick={() => dialog.close()}><Icon name="ui.close" /></button>
+  <header><h2 id="appearance-heading" class="oa-heading oa-heading--dialog">Display settings</h2>
+    <button class="oa-icon-button oa-icon-button--small" type="button" aria-label="Close" onclick={() => dialog.close()}><Icon name="ui.close" /></button>
   </header>
   {#each Object.entries(appearanceOptions) as [field, options]}
     <div class="setting"><label for={'oa-setting-' + field}>{labels[field]}</label>
@@ -34,8 +34,8 @@
       </select>
     </div>
   {/each}
-  {#if preferences.theme.startsWith('high-contrast')}<p>Het contrastthema bepaalt ook de kleuren van de werkruimte en statusbalk.</p>{/if}
-  <div class="oa-dialog-actions"><button class="oa-button oa-button--primary" type="button" onclick={() => dialog.close()}>Gereed</button></div>
+  {#if preferences.theme.startsWith('high-contrast')}<p>The high-contrast theme also sets the workspace and status bar colours.</p>{/if}
+  <div class="oa-dialog-actions"><button class="oa-button oa-button--primary" type="button" onclick={() => dialog.close()}>Done</button></div>
 </dialog>
 
 <style>

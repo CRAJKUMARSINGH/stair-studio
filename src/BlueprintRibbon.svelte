@@ -6,6 +6,17 @@
   export let select;
 
   const id = name => 'ribbon-tab-' + name.toLowerCase().replaceAll(' ', '-');
+  const tabLabels = {
+    'Start': 'Start',
+    'Trapontwerp': 'Stair layout',
+    'Trap ontwerpen': 'Stair design',
+    'Engineering': 'Engineering',
+    'Controleren': 'Checks',
+    'Werkvoorbereiding': 'Work preparation',
+    'CNC': 'CNC',
+    'BIM': 'BIM'
+  };
+  const label = tab => tabLabels[tab] ?? tab;
   let strip;
   let panel;
 
@@ -36,11 +47,11 @@
   }
 </script>
 
-<div class="oa-tabs ribbon-tabs shell-ribbon-tabs" role="tablist" use:blueprintTabs bind:this={strip} aria-label="Werkstromen">
+<div class="oa-tabs ribbon-tabs shell-ribbon-tabs" role="tablist" use:blueprintTabs bind:this={strip} aria-label="Workflows">
   {#each tabs as tab (tab)}
     <button type="button" role="tab" id={id(tab)} aria-controls="stair-ribbon-panel"
-      aria-label={'Werkstroom ' + tab} aria-selected={active === tab}
-      class:active={active === tab} onclick={() => select(tab)}>{tab}</button>
+      aria-label={'Workflow ' + label(tab)} aria-selected={active === tab}
+      class:active={active === tab} onclick={() => select(tab)}>{label(tab)}</button>
   {/each}
   <span class="ribbon-tab-spacer"></span><span class="active-ribbon-hint">{hint}</span>
 </div>

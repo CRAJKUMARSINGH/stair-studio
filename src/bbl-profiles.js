@@ -13,13 +13,13 @@ const chapter3 = {
 };
 
 export const ruleProfiles = [
-  {...chapter4, id: 'NL_NEW_HOME', label: 'Nederland · nieuwbouw · reguliere woontrap', minGoing: 220, maxRise: 188, minHeadroom: 2300},
-  {...chapter4, id: 'NL_NEW_GENERAL', label: 'Nederland · nieuwbouw · reguliere trap andere gebruiksfunctie', flightHeightDependsOnUse: true},
-  {...chapter4, id: 'NL_NEW_EGRESS', label: 'Nederland · nieuwbouw · uitsluitend ontvluchten', flightHeightDependsOnUse: true},
-  {...chapter3, id: 'NL_EXISTING', construction: 'existing', label: 'Nederland · bestaande bouw · trap op vluchtroute'},
-  {...chapter3, id: 'NL_PRIVATE_HOME', construction: 'new', label: 'Nederland · nieuwbouw · woonfunctie voor particulier eigendom · trap op vluchtroute (art. 4.9)',
+  {...chapter4, id: 'NL_NEW_HOME', label: 'Nederland · nieuwbouw · reguliere woontrap', labelEn: 'Netherlands · new build · regular dwelling stair', minGoing: 220, maxRise: 188, minHeadroom: 2300},
+  {...chapter4, id: 'NL_NEW_GENERAL', label: 'Nederland · nieuwbouw · reguliere trap andere gebruiksfunctie', labelEn: 'Netherlands · new build · regular stair, other use', flightHeightDependsOnUse: true},
+  {...chapter4, id: 'NL_NEW_EGRESS', label: 'Nederland · nieuwbouw · uitsluitend ontvluchten', labelEn: 'Netherlands · new build · escape only', flightHeightDependsOnUse: true},
+  {...chapter3, id: 'NL_EXISTING', construction: 'existing', label: 'Nederland · bestaande bouw · trap op vluchtroute', labelEn: 'Netherlands · existing building · stair on escape route'},
+  {...chapter3, id: 'NL_PRIVATE_HOME', construction: 'new', label: 'Nederland · nieuwbouw · woonfunctie voor particulier eigendom · trap op vluchtroute (art. 4.9)', labelEn: 'Netherlands · new build · private residential · stair on escape route (art. 4.9)',
     article: 'Bbl art. 4.9, art. 3.19–3.21, tabel 3.20'},
-  {id: 'NL_RENOVATION', construction: 'renovation', label: 'Nederland · verbouw · rechtens verkregen niveau',
+  {id: 'NL_RENOVATION', construction: 'renovation', label: 'Nederland · verbouw · rechtens verkregen niveau', labelEn: 'Netherlands · renovation · legally acquired level',
     article: 'Bbl art. 5.4 en 5.5', source: law + '#Hoofdstuk5_Afdeling5.2_Artikel5.4'},
-  {id: 'UNSET', label: 'Geen regelprofiel', article: 'Profielinstelling', source: ''}
+  {id: 'UNSET', label: 'Geen regelprofiel', labelEn: 'No rule profile', article: 'Profielinstelling', source: ''}
 ];
